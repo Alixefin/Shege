@@ -73,6 +73,8 @@ const jaccard = (x = [], y = []) => {
     return union ? [...a].filter(v => b.has(v)).length / union : 1;
 };
 
+const asList = (v) => (Array.isArray(v) ? v : (Number.isInteger(v) ? [v] : []));
+
 export function matchFriend(mine, friend) {
     const me = mine;
     const them = friend.answers;
@@ -87,7 +89,9 @@ export function matchFriend(mine, friend) {
     near('nepa'); near('omo'); near('indomie');
     if (both('network')) parts.push([jaccard(me.network, them.network), 1]);
     same('hardMonth', 1.2); same('sweetMonth', 1.2);
-    same('survive'); same('food'); same('anthem');
+    // 'survive' is multi-select now (older saves/links hold one index)
+    if (both('survive')) parts.push([jaccard(asList(me.survive), asList(them.survive)), 1]);
+    same('food'); same('anthem');
     parts.push([1 - (Math.abs(myBal.bitter - friend.bitter) + Math.abs(myBal.sweet - friend.sweet)) / 200, 3]);
 
     const total = parts.reduce((s, [, w]) => s + w, 0);
@@ -101,7 +105,10 @@ export function matchFriend(mine, friend) {
     if (both('anthem') && me.anthem === them.anthem) shared.push(`Same anthem: ${opt('anthem', me.anthem).label}`);
     if (both('food') && me.food === them.food) shared.push(`Your years were the same food: ${opt('food', me.food).food}`);
     if (both('wahala') && me.wahala === them.wahala) shared.push(`Same main wahala: ${opt('wahala', me.wahala).label}`);
-    if (both('survive') && me.survive === them.survive) shared.push(`Both of you: ${opt('survive', me.survive).style}`);
+    if (both('survive')) {
+        const common = asList(me.survive).filter(i => asList(them.survive).includes(i));
+        if (common.length) shared.push(`Both of you: ${common.map(i => opt('survive', i).style).join(' & ')}`);
+    }
     if (both('network')) {
         const common = me.network.filter(i => them.network.includes(i) && !opt('network', i).exclusive);
         if (common.length) shared.push(`${common.map(i => opt('network', i).label).join(' & ')} gave you both shege`);

@@ -167,6 +167,69 @@
 
     <!-- Scripts -->
     <script src="js/app.js"></script>
+
+    <!-- Replay: if you've finished this year's Shege Wrapped on this phone,
+         time-travel here and see YOUR year told in the 2025 design.
+         The original app code above is untouched; this only feeds it answers. -->
+    <script>
+        (function () {
+            // Find the newest saved Shege Wrapped (e.g. "shege:v2:2026") on this device.
+            var best = null;
+            try {
+                for (var i = 0; i < localStorage.length; i++) {
+                    var k = localStorage.key(i);
+                    var m = /^shege:v2:(\d{4})$/.exec(k || '');
+                    if (!m) continue;
+                    var d = JSON.parse(localStorage.getItem(k));
+                    if (d && d.completed && d.answers && (!best || +m[1] > best.year)) best = { year: +m[1], data: d };
+                }
+            } catch (e) { best = null; }
+            if (!best) return; // nothing to replay: the normal 2025 edition runs
+
+            var a = best.data.answers;
+            var year = best.year;
+            var num = function (v, fallback) { return typeof v === 'number' ? v : fallback; };
+            var idx = function (v, max, fallback) { return Number.isInteger(v) && v >= 0 && v <= max ? v : fallback; };
+
+            // Months: the new edition also has "the whole year" / "still waiting" (index 12).
+            questions[5].options.push('The whole year 😮‍💨');
+            questions[6].options.push('Still waiting for it ⏳');
+
+            // Map this year's answers onto last year's questions (ids 1-10).
+            var mapped = {
+                1: idx(a.wahala, 5, 0),                                   // main wahala (new "no wahala" -> first option)
+                2: Math.max(1, Math.min(10, Math.round(num(a.nepa, 50) / 10))), // fuel queue had no twin: lean on NEPA
+                3: (Array.isArray(a.network) ? a.network : []).filter(function (n) { return n >= 0 && n <= 4; }),
+                4: 1,                                                     // data spend wasn't asked this year
+                5: num(a.omo, 0),
+                6: idx(a.hardMonth, 12, 0),
+                7: idx(a.sweetMonth, 12, 11),
+                8: num(a.nepa, 0),
+                9: num(a.indomie, 0),
+                10: idx(a.anthem, 5, 0)                                   // same six anthems, same order
+            };
+
+            // Tell people what they're looking at.
+            var pill = document.querySelector('.back-to-now span');
+            if (pill) pill.textContent = 'Your ' + year + ', 2025 style';
+
+            function replay() {
+                answers = mapped;
+                generateWrapped();
+                // The old cards say 2025 / "a better 2026": shift them to the year being replayed.
+                var walker = document.createTreeWalker(document.getElementById('story-container'), NodeFilter.SHOW_TEXT);
+                var node;
+                while ((node = walker.nextNode())) {
+                    node.nodeValue = node.nodeValue
+                        .replace(/2026/g, String(year + 1))
+                        .replace(/2025/g, String(year));
+                }
+            }
+
+            // Let the old loading screen play (it's part of the nostalgia), then go straight to the story.
+            setTimeout(replay, 5050);
+        })();
+    </script>
 </body>
 
 </html>

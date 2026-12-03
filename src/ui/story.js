@@ -31,6 +31,12 @@ const A = () => state.answers;
 const isSet = (v) => v !== undefined && v !== null;
 const single = (id) => (isSet(A()[id]) ? byId[id].options[A()[id]] : null);
 const multi = (id) => (Array.isArray(A()[id]) ? A()[id].map(i => byId[id].options[i]).filter(Boolean) : []);
+// 'survive' became multi-select; older saves hold a single index.
+const survived = () => {
+    const v = A().survive;
+    const list = Array.isArray(v) ? v : (Number.isInteger(v) ? [v] : []);
+    return list.map(i => byId.survive.options[i]).filter(Boolean);
+};
 const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const listJoin = (items) => items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
@@ -172,7 +178,8 @@ function pHeavy() {
 
 function pHeld() {
     const people = multi('carried');
-    const s = single('survive');
+    const sv = survived();
+    const s = sv.length ? sv : null;
     if (!people.length && !s) return null;
     const alone = people.some(o => o.alone);
     let html = '';
@@ -183,7 +190,7 @@ function pHeld() {
         html = head("You didn't carry it alone.", 200) +
             `<ol class="rows people">${people.map((o, i) => `<li class="fx-row" style="--at:${1000 + i * 450}ms">${emoji(o.emoji, { size: 44 })}<span class="r-t">${esc(capFirst(o.story))}</span></li>`).join('')}</ol>`;
     }
-    if (s) html += body(`And you survived on ${hl(s.story)}.`, 1000 + Math.max(people.length, 2) * 450 + 500);
+    if (s) html += body(`And you survived on ${hl(listJoin(sv.map(o => o.story)))}.`, 1000 + Math.max(people.length, 2) * 450 + 500);
     return page({ mood: 'coral', photo: alone ? null : 'hands', dur: 4200, html });
 }
 
@@ -249,7 +256,7 @@ function pBecame(balance) {
     const title = getTitle(balance, A());
     const anthem = single('anthem');
     const word = typeof A().word === 'string' ? A().word.trim() : '';
-    const style = single('survive');
+    const style = survived()[0] || null; // first pick sets the survival style
     const facts = [word && ['One word', word], anthem && ['Anthem', anthem.label.replace(/"/g, '')], style && ['Survival style', style.style]].filter(Boolean);
     return page({
         mood: 'gold', photo: 'sunset-joy', align: 'bottom', dur: 4200,

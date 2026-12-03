@@ -16,7 +16,10 @@ function pointsFor(q, answer) {
         return { b: o.b || 0, s: o.s || 0 };
     }
     if (q.type === 'multi') {
-        return (answer || []).reduce((acc, i) => {
+        // A question can become multi-select after people answered it (e.g. 'survive'):
+        // older saves hold a single index, so accept both shapes.
+        const list = Array.isArray(answer) ? answer : (Number.isInteger(answer) ? [answer] : []);
+        return list.reduce((acc, i) => {
             const o = q.options[i] || {};
             return { b: acc.b + (o.b || 0), s: acc.s + (o.s || 0) };
         }, { b: 0, s: 0 });

@@ -143,18 +143,19 @@ export const questions = [
         ]
     },
     {
-        id: 'survive', chapter: 'moments', type: 'single', skippable: true,
+        id: 'survive', chapter: 'moments', type: 'multi', skippable: true, maxPicks: 3,
         question: 'What helped you survive the year?',
+        hint: 'Pick up to 3.',
         options: [
             { label: 'Prayer / faith', emoji: 'folded-hands', style: 'The Faithful', story: 'prayer' },
-            { label: 'Hustle, no rest', emoji: 'flexed-biceps', style: 'The Hustler', story: 'hustle and no rest' },
-            { label: 'Music', emoji: 'headphone', style: 'The Vibe Keeper', story: 'music, loud' },
+            { label: 'Hustle, no rest', emoji: 'flexed-biceps', style: 'The Hustler', story: 'hustle with no rest' },
+            { label: 'Music', emoji: 'headphone', style: 'The Vibe Keeper', story: 'loud music' },
             { label: 'Laughter and jokes', emoji: 'face-with-tears-of-joy', style: 'The Joker', story: 'laughing through it' },
             { label: 'Food', emoji: 'pot-of-food', style: 'The Foodie', story: 'good food' },
             { label: 'Sleep and a good cry', emoji: 'sleeping-face', style: 'The Soft Heart', story: 'sleep and a good cry' },
             { label: 'Family and friends', emoji: 'people-hugging', style: 'The Village Person', story: 'your people' },
             { label: 'Therapy / journaling', emoji: 'notebook', style: 'The Healer', story: 'writing it out' },
-            { label: 'Just forming strong', emoji: 'smiling-face-with-sunglasses', style: 'The Iron Face', story: 'pure strong face' }
+            { label: 'Just forming strong', emoji: 'smiling-face-with-sunglasses', style: 'The Iron Face', story: 'a strong face' }
         ]
     },
     {
