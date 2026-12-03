@@ -3,122 +3,149 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Shege Wrapped 2025 | How Much Did You Suffer?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0B1F1A">
+    <meta name="author" content="Alixe Studio">
+    <title>Shege Wrapped %YEAR% | The Bitter and The Sweet</title>
     <meta name="description"
-        content="Discover your Shege stats for 2025! Find out how much wahala you experienced and share your Shege Wrapped with friends.">
-    <meta property="og:title" content="Shege Wrapped 2025">
-    <meta property="og:description"
-        content="How much shege did you see this year? Get your personalized Shege Wrapped!">
+        content="Your %YEAR%, told back to you. The shege, the sweet, and everything in between. Then a letter to %NEXT_YEAR%.">
+    <meta property="og:title" content="Shege Wrapped %YEAR%">
+    <meta property="og:description" content="Some things bitter. Some things sweet. How your %YEAR% balance?">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="favicon-512.png">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 
-    <!-- html2canvas for image export -->
-    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
+    <!-- Full-screen morphing aura behind everything -->
+    <canvas id="bg-aura" class="bg-aura" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
     <!-- Loading Screen -->
     <div id="loading-screen" class="screen loading-screen">
         <div class="loading-content">
-            <div class="logo-container">
-                <img src="images/dark-logo.png" alt="Shege Wrapped" class="logo loading-logo" id="loading-logo">
+            <div class="logo-lockup">
+                <img src="images/dark-logo.png" alt="Shege Wrapped" class="loading-logo">
+                <span class="year-mark" aria-label="%YEAR% edition">%YEAR%</span>
             </div>
-            <div class="loading-bar">
-                <div class="loading-progress"></div>
+            <div class="loading-lines" id="loading-lines" aria-live="polite">
+                <p>Shege Wrapped %YEAR%</p>
+                <p>We saw shege. We still dey here.</p>
+                <p>Some things bitter, some things sweet.</p>
+                <p>Dear %NEXT_YEAR%, let's talk...</p>
             </div>
+            <div class="loading-bar"><div class="loading-progress"></div></div>
         </div>
-        <div class="loading-credit">Designed by Maxwell</div>
+        <div class="credit"><img src="images/alixe-mark.png" alt="Alixe Studio logo" class="credit-mark"><span>Designed by Alixe Studio</span></div>
     </div>
 
     <!-- Home Screen -->
     <div id="home-screen" class="screen home-screen hidden">
         <div class="home-content">
-            <div class="home-logo-container">
-                <img src="images/light-logo.png" alt="Shege Wrapped" class="logo home-logo" id="home-logo">
+            <div class="friend-banner" id="friend-banner" hidden>
+                <i data-icon="users" data-size="20"></i>
+                <span id="friend-banner-text"></span>
             </div>
-            <div class="home-text">
-                <h1 class="home-title">Shege Wrapped</h1>
-                <p class="home-subtitle">How much <span class="highlight">shege</span> did you see this year?</p>
-                <p class="home-desc">2025 don do things to all of us. Let's see your wahala stats!</p>
+            <div class="logo-lockup">
+                <img src="images/dark-logo.png" alt="Shege Wrapped" class="home-logo">
+                <span class="year-mark" aria-label="%YEAR% edition">%YEAR%</span>
             </div>
+            <h1 class="home-title">Your %YEAR%,<br><em>told back to you.</em></h1>
+            <p class="home-subtitle home-box">The bitter, the sweet, and the shege in between. Answer 15 questions, then watch your year play back like a story.</p>
             <button id="start-btn" class="btn btn-primary">
-                <span>Get My Wrapped</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
+                <span id="start-btn-label">Get My Wrapped</span>
+                <i data-icon="arrow-right" data-size="20"></i>
             </button>
+            <button id="reset-btn" class="btn btn-link hidden-btn">Start fresh</button>
+            <a href="2025/index.html" id="time-machine" class="time-machine">
+                <span class="tm-icon"><i data-icon="rewind" data-size="16"></i></span>
+                <span class="tm-text"><b>Go back to 2025</b><small>See where Shege Wrapped started</small></span>
+            </a>
         </div>
-        <div class="home-decoration">
-            <div class="floating-emoji">😭</div>
-            <div class="floating-emoji">💀</div>
-            <div class="floating-emoji">😤</div>
-            <div class="floating-emoji">🔥</div>
-        </div>
+        <div class="credit"><img src="images/alixe-mark.png" alt="Alixe Studio logo" class="credit-mark"><span>Designed by Alixe Studio</span></div>
     </div>
 
     <!-- Questions Screen -->
     <div id="questions-screen" class="screen questions-screen hidden">
         <div class="questions-header">
-            <button id="back-btn" class="btn btn-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
+            <button id="back-btn" class="btn btn-icon" aria-label="Back to home">
+                <i data-icon="arrow-left" data-size="20"></i>
             </button>
             <div class="progress-container">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-                <span class="progress-text" id="progress-text">1/20</span>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <span class="progress-text" id="progress-text">1/15</span>
             </div>
         </div>
 
-        <div class="question-container" id="question-container">
-            <!-- Questions will be dynamically inserted here -->
-        </div>
+        <div class="question-container" id="question-container"></div>
 
         <div class="questions-footer">
-            <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+            <button id="prev-btn" class="btn btn-secondary" disabled>Back</button>
             <button id="next-btn" class="btn btn-primary">Next</button>
         </div>
     </div>
 
-    <!-- Wrapped/Results Screen -->
+    <!-- Wrapped / Story Screen -->
     <div id="wrapped-screen" class="screen wrapped-screen hidden">
-        <div class="story-container" id="story-container">
-            <!-- Story cards will be dynamically inserted here -->
-        </div>
-        <div class="story-progress" id="story-progress">
-            <!-- Progress dots will be dynamically inserted here -->
-        </div>
-        <div class="story-controls">
-            <button id="share-btn" class="btn btn-share">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="17 8 12 3 7 8"></polyline>
-                    <line x1="12" y1="3" x2="12" y2="15"></line>
-                </svg>
-                <span>Save & Share</span>
-            </button>
-            <button id="restart-btn" class="btn btn-restart">Start Over</button>
+        <div class="pager" id="pager"></div>
+
+        <header class="sp-top">
+            <button id="story-home" class="sp-ico" aria-label="Go home"><i data-icon="arrow-left" data-size="20"></i></button>
+            <div class="sp-center">
+                <div class="sp-lockup"><img src="images/dark-logo.png" alt="Shege Wrapped" class="sp-logo"><span class="year-mark sm">%YEAR%</span></div>
+                <div class="now-playing" id="now-playing" hidden>
+                    <span class="eq"><b></b><b></b><b></b></span>
+                    <span id="now-playing-text">Shege FM</span>
+                </div>
+            </div>
+            <button id="sound-btn" class="sp-ico" aria-label="Turn sound on" aria-pressed="false"><i data-icon="volume-x" data-size="20"></i></button>
+        </header>
+
+        <footer class="sp-bottom" id="sp-bottom">
+            <div class="sp-next">
+                <small>Next</small>
+                <button id="next-page" class="sp-next-btn" aria-label="Next page"><i data-icon="arrow-down" data-size="20"></i></button>
+            </div>
+            <button id="share-btn" class="sp-share">Share this story</button>
+            <span class="sp-count" id="page-count"></span>
+            <div class="sp-progress"><i id="page-progress"></i></div>
+        </footer>
+    </div>
+
+    <!-- Off-screen 9:16 card that share images are rendered from -->
+    <div class="share-offscreen" aria-hidden="true"><div id="share-host"></div></div>
+
+    <!-- Friends mode: invite sheet -->
+    <div class="sheet-backdrop" id="twin-sheet" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="twin-title">
+            <div class="sheet-grip"></div>
+            <h2 class="sheet-title" id="twin-title">Find your <em>Shege Twin</em></h2>
+            <p class="sheet-text">Send this link to your padi. Once they finish theirs, you'll see how your %YEAR%s match.</p>
+            <label class="sheet-label" for="twin-name">Your name, so they know it's you</label>
+            <input id="twin-name" class="text-input sheet-input" maxlength="20" placeholder="e.g. Tolu" autocomplete="nickname">
+            <div class="sheet-actions">
+                <button id="twin-share" class="btn btn-primary"><i data-icon="share" data-size="18"></i>Send link</button>
+                <button id="twin-copy" class="btn btn-secondary"><i data-icon="copy" data-size="18"></i>Copy</button>
+            </div>
+            <p class="sheet-privacy"><i data-icon="lock" data-size="14"></i> Your heavy moments, who held you and your letter are not in this link.</p>
+            <button id="twin-close" class="btn btn-link">Close</button>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="js/app.js"></script>
+    <!-- Time machine transition -->
+    <div class="rewind" id="rewind" hidden aria-live="polite">
+        <div class="rw-lines"></div>
+        <div class="rw-years"><span class="rw-now">%YEAR%</span><span class="rw-past">2025</span></div>
+        <p class="rw-text">Rewinding to where it all started...</p>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>
